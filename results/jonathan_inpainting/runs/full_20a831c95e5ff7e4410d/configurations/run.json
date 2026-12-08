@@ -1,0 +1,420 @@
+{
+  "checkpoints": {
+    "bedroom": {
+      "architecture_declared": true,
+      "ddim_config": {
+        "_class_name": "DDIMScheduler",
+        "_diffusers_version": "0.1.1",
+        "_use_default_values": [
+          "sample_max_value",
+          "rescale_betas_zero_snr",
+          "dynamic_thresholding_ratio",
+          "clip_sample_range",
+          "steps_offset",
+          "set_alpha_to_one",
+          "prediction_type",
+          "thresholding"
+        ],
+        "beta_end": 0.02,
+        "beta_schedule": "linear",
+        "beta_start": 0.0001,
+        "clip_sample": true,
+        "clip_sample_range": 1.0,
+        "dynamic_thresholding_ratio": 0.995,
+        "num_train_timesteps": 1000,
+        "prediction_type": "epsilon",
+        "rescale_betas_zero_snr": false,
+        "sample_max_value": 1.0,
+        "set_alpha_to_one": true,
+        "steps_offset": 0,
+        "thresholding": false,
+        "timestep_spacing": "leading",
+        "trained_betas": null,
+        "variance_type": "fixed_small"
+      },
+      "ddim_timesteps": [
+        666,
+        333,
+        0
+      ],
+      "ddpm_config": {
+        "_class_name": "DDPMScheduler",
+        "_diffusers_version": "0.1.1",
+        "_use_default_values": [
+          "sample_max_value",
+          "rescale_betas_zero_snr",
+          "timestep_spacing",
+          "dynamic_thresholding_ratio",
+          "clip_sample_range",
+          "steps_offset",
+          "prediction_type",
+          "thresholding"
+        ],
+        "beta_end": 0.02,
+        "beta_schedule": "linear",
+        "beta_start": 0.0001,
+        "clip_sample": true,
+        "clip_sample_range": 1.0,
+        "dynamic_thresholding_ratio": 0.995,
+        "num_train_timesteps": 1000,
+        "prediction_type": "epsilon",
+        "rescale_betas_zero_snr": false,
+        "sample_max_value": 1.0,
+        "steps_offset": 0,
+        "thresholding": false,
+        "timestep_spacing": "leading",
+        "trained_betas": null,
+        "variance_type": "fixed_small"
+      },
+      "files_sha256": {
+        "config.json": "32b2f0534ffcea4231d844a85087e1fd67d8f4d067e41c2149c38b079d8afaf5",
+        "diffusion_pytorch_model.bin": "d0c4c246baad16eb12629b6a4d458fecf210483b76796e6fa9cd1756b217966a",
+        "scheduler_config.json": "af2d0e17f61f358ffe9e671f285334b9a01c3bc8740834e3709b1efd5a4cdae5"
+      },
+      "folder": "/content/drive/MyDrive/Weak_diffusion_priors_project/model_checkpoints/bedroom",
+      "model_config": {
+        "_class_name": "UNet2DModel",
+        "_diffusers_version": "0.0.4",
+        "act_fn": "silu",
+        "attention_head_dim": null,
+        "block_out_channels": [
+          128,
+          128,
+          256,
+          256,
+          512,
+          512
+        ],
+        "center_input_sample": false,
+        "down_block_types": [
+          "DownBlock2D",
+          "DownBlock2D",
+          "DownBlock2D",
+          "DownBlock2D",
+          "AttnDownBlock2D",
+          "DownBlock2D"
+        ],
+        "downsample_padding": 0,
+        "flip_sin_to_cos": false,
+        "freq_shift": 1,
+        "in_channels": 3,
+        "layers_per_block": 2,
+        "mid_block_scale_factor": 1,
+        "norm_eps": 1e-06,
+        "norm_num_groups": 32,
+        "out_channels": 3,
+        "sample_size": 256,
+        "time_embedding_type": "positional",
+        "up_block_types": [
+          "UpBlock2D",
+          "AttnUpBlock2D",
+          "UpBlock2D",
+          "UpBlock2D",
+          "UpBlock2D",
+          "UpBlock2D"
+        ]
+      },
+      "normalization": "RGB [-1,1]",
+      "raw_scheduler_config": {
+        "_class_name": "DDPMScheduler",
+        "_diffusers_version": "0.1.1",
+        "beta_end": 0.02,
+        "beta_schedule": "linear",
+        "beta_start": 0.0001,
+        "clip_sample": true,
+        "num_train_timesteps": 1000,
+        "trained_betas": null,
+        "variance_type": "fixed_small"
+      },
+      "weights": "diffusion_pytorch_model.bin"
+    },
+    "celebahq": {
+      "architecture_declared": true,
+      "ddim_config": {
+        "_class_name": "DDIMScheduler",
+        "_diffusers_version": "0.1.1",
+        "_use_default_values": [
+          "sample_max_value",
+          "rescale_betas_zero_snr",
+          "dynamic_thresholding_ratio",
+          "clip_sample_range",
+          "steps_offset",
+          "set_alpha_to_one",
+          "prediction_type",
+          "thresholding"
+        ],
+        "beta_end": 0.02,
+        "beta_schedule": "linear",
+        "beta_start": 0.0001,
+        "clip_sample": true,
+        "clip_sample_range": 1.0,
+        "dynamic_thresholding_ratio": 0.995,
+        "num_train_timesteps": 1000,
+        "prediction_type": "epsilon",
+        "rescale_betas_zero_snr": false,
+        "sample_max_value": 1.0,
+        "set_alpha_to_one": true,
+        "steps_offset": 0,
+        "thresholding": false,
+        "timestep_spacing": "leading",
+        "trained_betas": null,
+        "variance_type": "fixed_small"
+      },
+      "ddim_timesteps": [
+        666,
+        333,
+        0
+      ],
+      "ddpm_config": {
+        "_class_name": "DDPMScheduler",
+        "_diffusers_version": "0.1.1",
+        "_use_default_values": [
+          "sample_max_value",
+          "rescale_betas_zero_snr",
+          "timestep_spacing",
+          "dynamic_thresholding_ratio",
+          "clip_sample_range",
+          "steps_offset",
+          "prediction_type",
+          "thresholding"
+        ],
+        "beta_end": 0.02,
+        "beta_schedule": "linear",
+        "beta_start": 0.0001,
+        "clip_sample": true,
+        "clip_sample_range": 1.0,
+        "dynamic_thresholding_ratio": 0.995,
+        "num_train_timesteps": 1000,
+        "prediction_type": "epsilon",
+        "rescale_betas_zero_snr": false,
+        "sample_max_value": 1.0,
+        "steps_offset": 0,
+        "thresholding": false,
+        "timestep_spacing": "leading",
+        "trained_betas": null,
+        "variance_type": "fixed_small"
+      },
+      "files_sha256": {
+        "config.json": "32b2f0534ffcea4231d844a85087e1fd67d8f4d067e41c2149c38b079d8afaf5",
+        "diffusion_pytorch_model.bin": "efff89712093ad060ce99d9b461bbe542b49d8dd4ce30f23fe5761dca292361d",
+        "scheduler_config.json": "af2d0e17f61f358ffe9e671f285334b9a01c3bc8740834e3709b1efd5a4cdae5"
+      },
+      "folder": "/content/drive/MyDrive/Weak_diffusion_priors_project/model_checkpoints/celebahq",
+      "model_config": {
+        "_class_name": "UNet2DModel",
+        "_diffusers_version": "0.0.4",
+        "act_fn": "silu",
+        "attention_head_dim": null,
+        "block_out_channels": [
+          128,
+          128,
+          256,
+          256,
+          512,
+          512
+        ],
+        "center_input_sample": false,
+        "down_block_types": [
+          "DownBlock2D",
+          "DownBlock2D",
+          "DownBlock2D",
+          "DownBlock2D",
+          "AttnDownBlock2D",
+          "DownBlock2D"
+        ],
+        "downsample_padding": 0,
+        "flip_sin_to_cos": false,
+        "freq_shift": 1,
+        "in_channels": 3,
+        "layers_per_block": 2,
+        "mid_block_scale_factor": 1,
+        "norm_eps": 1e-06,
+        "norm_num_groups": 32,
+        "out_channels": 3,
+        "sample_size": 256,
+        "time_embedding_type": "positional",
+        "up_block_types": [
+          "UpBlock2D",
+          "AttnUpBlock2D",
+          "UpBlock2D",
+          "UpBlock2D",
+          "UpBlock2D",
+          "UpBlock2D"
+        ]
+      },
+      "normalization": "RGB [-1,1]",
+      "raw_scheduler_config": {
+        "_class_name": "DDPMScheduler",
+        "_diffusers_version": "0.1.1",
+        "beta_end": 0.02,
+        "beta_schedule": "linear",
+        "beta_start": 0.0001,
+        "clip_sample": true,
+        "num_train_timesteps": 1000,
+        "trained_betas": null,
+        "variance_type": "fixed_small"
+      },
+      "weights": "diffusion_pytorch_model.bin"
+    }
+  },
+  "dataset_manifests": {
+    "bedroom": "d45b48494bbdb7c1219cb230c6023090fb2985000dd143ca657d77a5e3493003",
+    "celebahq": "450281f2596551e4b141f78c5014fdc730db58dc62d0259aed0c32e52071e736"
+  },
+  "dataset_provenance": {
+    "bedroom": {
+      "dataset": "bedroom",
+      "pilot_count": 5,
+      "preprocessing": {
+        "augmentations": false,
+        "color": "RGB",
+        "crop": "center 256x256",
+        "exif_transpose": true,
+        "interpolation": "PIL bicubic",
+        "normalization": "uint8 / 127.5 - 1",
+        "resize": "short edge to 256"
+      },
+      "seed": 42,
+      "selection_pool": "evaluation_and_pilot",
+      "spec": {
+        "acquisition_manifest": "/content/drive/MyDrive/Weak_diffusion_priors_project/datasets/bedroom/test/acquisition_manifest.json",
+        "acquisition_sha256": "d9e47c92362427205a84a3c292f901b9a4b286a66cde4010e5505c0efa4bffea",
+        "directory": "/content/drive/MyDrive/Weak_diffusion_priors_project/datasets/bedroom/test",
+        "revision": "1ee52c98c617f4222220fb124d761bef00ae5fbc",
+        "selection_seed": 42,
+        "source": "RichardErkhov/LSUN",
+        "split": "LSUN Bedroom validation",
+        "training_overlap": "unverified"
+      },
+      "test_count": 100
+    },
+    "celebahq": {
+      "dataset": "celebahq",
+      "pilot_count": 5,
+      "preprocessing": {
+        "augmentations": false,
+        "color": "RGB",
+        "crop": "center 256x256",
+        "exif_transpose": true,
+        "interpolation": "PIL bicubic",
+        "normalization": "uint8 / 127.5 - 1",
+        "resize": "short edge to 256"
+      },
+      "seed": 42,
+      "selection_pool": "evaluation_and_pilot",
+      "spec": {
+        "acquisition_manifest": "/content/drive/MyDrive/Weak_diffusion_priors_project/datasets/celebahq/test/acquisition_manifest.json",
+        "acquisition_sha256": "adaef269ce79034e2894db0e974c17de4f162c1d697742a6215ad44f7a6a5da4",
+        "directory": "/content/drive/MyDrive/Weak_diffusion_priors_project/datasets/celebahq/test",
+        "revision": "42078a1fb27b6079eaab8cf453efd3d79a8b7bda",
+        "selection_seed": 42,
+        "source": "korexyz/celeba-hq-256x256",
+        "split": "validation",
+        "training_overlap": "unverified"
+      },
+      "test_count": 100
+    }
+  },
+  "environment": {
+    "Pillow": "11.3.0",
+    "PyYAML": "6.0.2",
+    "accelerate": "1.11.0",
+    "cuda": "13.0",
+    "cudnn": 92800,
+    "datasets": "4.4.1",
+    "device": "cuda",
+    "diffusers": "0.35.2",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "huggingface-hub": "0.36.0",
+    "lmdb": "1.7.5",
+    "lpips": "0.1.4",
+    "matplotlib": "3.10.7",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "pyarrow": "23.0.1",
+    "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+    "safetensors": "0.6.2",
+    "scikit-image": "0.25.2",
+    "torch": "2.14.1+cu130",
+    "torchvision": "0.29.1+cu130",
+    "total_gpu_memory_mb": 97250.0625
+  },
+  "implementation": "jonathan-independent-weak-authors-dps-v2",
+  "metric_protocol": {
+    "lpips": "lpips==0.1.4, net=alex, version=0.1, learned linear weights, spatial=False, CPU float32",
+    "output_policy": "clamp model output to [-1,1] for ALL methods; no rescaling by extrema",
+    "psnr": "skimage peak_signal_noise_ratio data_range=1",
+    "range": "[0,1] for PSNR/SSIM; [-1,1] for LPIPS",
+    "region": "full 256x256 RGB image",
+    "ssim": "channel_axis=2, gaussian_weights=True, sigma=1.5, win_size=11, use_sample_covariance=False"
+  },
+  "observation_root": "/content/drive/MyDrive/Weak_diffusion_priors_project/results/jonathan_inpainting",
+  "preprocessing": {
+    "augmentations": false,
+    "color": "RGB",
+    "crop": "center 256x256",
+    "exif_transpose": true,
+    "interpolation": "PIL bicubic",
+    "normalization": "uint8 / 127.5 - 1",
+    "resize": "short edge to 256"
+  },
+  "runtime_code_sha256": "703359fd2be84a5535f5873001210138f44423dd8a97ee774e36c24abe0b8492",
+  "settings": {
+    "adam_epsilon": 1e-08,
+    "allow_cpu": false,
+    "authors_dps_root": "/content/weak_diffusion_authors",
+    "auto_prepare_datasets": true,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "celebahq_source_split": "validation",
+    "dataset_cache_dir": "/content/jonathan_dataset_cache",
+    "dataset_selection_seed": 42,
+    "dataset_shuffle_buffer": 512,
+    "ddim_spacing": "leading",
+    "ddim_steps": 3,
+    "dps_guidance": 1.0,
+    "dps_implementation": "authors",
+    "dps_steps": 1000,
+    "dps_variance": "fixed_small",
+    "dtype": "float32",
+    "gradient_checkpointing": true,
+    "holdout_fraction": 0.1,
+    "image_size": 256,
+    "learning_rate": 0.02,
+    "max_optimization_steps": 1000,
+    "missing_fraction": 0.7,
+    "mode": "full",
+    "noise_std": 0.01,
+    "num_test_images": 100,
+    "pilot_images": 5,
+    "radius_mode": "initial_norm",
+    "required_images_per_dataset": 105,
+    "save_images": true,
+    "save_intermediate_images": false,
+    "seed": 42,
+    "topk": 10
+  },
+  "solver_registry": {
+    "authors_dps": {
+      "adapter": "external-observation-io-v1",
+      "commit": "0f787b44274f07b9f7657cff9305a7608f69472a",
+      "files": {
+        "README.md": "cfc58f7441e5aa9689ed0a532afe608e34d2c97bcac5ab3f29b57106da01d07f",
+        "config/inpainting.yaml": "cbc55ce0bfb3ec3ed2b4488a58315158554208d7b67f95a4973248ae677ed428",
+        "dps_recon.py": "e268ee936b6407496b579da9d1ba4a9f8fb5803221b1f1b5f29e2a691efb20da",
+        "environment.yml": "2e0910efe7db3ae48e4bbfa53cecd64326c259a24f642107140ed9ca17395271",
+        "setup.py": "17a31fbfbc55d51a21231416bbcdd5807c54e0a98310e47f13539588f72c3622",
+        "src/image_operator.py": "5c6a7197c134b87f91bf958aad0b6c9b9441f508c52374db5bfbd35fc214023b",
+        "src/model.py": "08bf9460f03411f23266591c5e8d1fa4191ff44b6e870ed7d62724600fcc8aa5",
+        "src/scheduler.py": "5ac3988abc339a83f9d2547cff5b05f55a2f377437e27c62fe265a7a116a1530"
+      },
+      "repo": "https://github.com/jjia131/weak-diffusion-priors-inverse-problem"
+    },
+    "dps_approximate": "experimental_independent_v1_opt_in_only",
+    "weak_prior": "preserved_independent_v1"
+  },
+  "source_sha256": "e0ad46d6ef3abae8d698de18e4fafbd0b66dfd170e080bc166568acdc8cb17ad"
+}

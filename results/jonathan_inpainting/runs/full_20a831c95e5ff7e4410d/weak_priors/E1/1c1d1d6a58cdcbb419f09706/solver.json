@@ -1,0 +1,11 @@
+{
+  "denoiser_evaluations": 3006,
+  "diffusion_steps": 3,
+  "final_fitting_loss": 0.0008737064199522138,
+  "final_holdout_loss": 0.008718470111489296,
+  "final_iteration": 1000,
+  "optimization_steps": 1000,
+  "selected_holdout_loss": 0.007249751128256321,
+  "selected_iteration": 332,
+  "selection_rule": "latest among lowest K holdout losses; no GT metrics"
+}
