@@ -1,0 +1,25 @@
+{
+  "array_sha256": "de48c3eaa7aab51d6a32aac21401019e13edf919ab93569c3d827f3ee962c11b",
+  "specification": {
+    "dataset": "celebahq",
+    "dps_seed": 226366021,
+    "image_id": "fbe13f32b2207308ba682480",
+    "initial_seed": 1135165602,
+    "mask_seed": 379365931,
+    "missing_fraction": 0.7,
+    "noise_scale": "[-1,1]",
+    "noise_seed": 1494071241,
+    "noise_std": 0.01,
+    "pixel_sha256": "fbe13f32b2207308ba6824804278dd0accfc1e51c30aee066df4a6e8f128889c",
+    "preprocessing": {
+      "augmentations": false,
+      "color": "RGB",
+      "crop": "center 256x256",
+      "exif_transpose": true,
+      "interpolation": "PIL bicubic",
+      "normalization": "uint8 / 127.5 - 1",
+      "resize": "short edge to 256"
+    },
+    "split_seed": 2038563784
+  }
+}

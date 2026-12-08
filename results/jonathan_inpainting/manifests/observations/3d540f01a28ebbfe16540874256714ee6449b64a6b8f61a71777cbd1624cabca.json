@@ -1,0 +1,25 @@
+{
+  "array_sha256": "927e873284ac82c099af0612fbdfbc510821034d05b3690491a202bfcbf7382a",
+  "specification": {
+    "dataset": "bedroom",
+    "dps_seed": 395139182,
+    "image_id": "d0a9a22e0b2441e7fb565326",
+    "initial_seed": 1992174464,
+    "mask_seed": 98060954,
+    "missing_fraction": 0.7,
+    "noise_scale": "[-1,1]",
+    "noise_seed": 847813315,
+    "noise_std": 0.01,
+    "pixel_sha256": "d0a9a22e0b2441e7fb565326a9f2fbfe29e93013d0f26c360c820bff9dce2e38",
+    "preprocessing": {
+      "augmentations": false,
+      "color": "RGB",
+      "crop": "center 256x256",
+      "exif_transpose": true,
+      "interpolation": "PIL bicubic",
+      "normalization": "uint8 / 127.5 - 1",
+      "resize": "short edge to 256"
+    },
+    "split_seed": 1817650361
+  }
+}
