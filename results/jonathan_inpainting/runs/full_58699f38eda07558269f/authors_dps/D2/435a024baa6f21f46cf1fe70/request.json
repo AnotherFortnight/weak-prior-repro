@@ -1,0 +1,11 @@
+{
+  "experiment": {
+    "experiment_id": "D2",
+    "method": "authors_dps",
+    "prior_model": "bedroom",
+    "target_dataset": "bedroom"
+  },
+  "image_id": "435a024baa6f21f46cf1fe70",
+  "observation_hash": "09de1118923fdf10749bea23949a33baafe71bff3de6b6e2c5fea62f4652976b",
+  "run_hash": "58699f38eda07558269fc44c0d7eb7857025dc797fe0b3df9e011136412055c6"
+}
