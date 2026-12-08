@@ -1,0 +1,31 @@
+{
+  "checkpoint_file_and_scheduler_verified": true,
+  "checkpoint_non_scientific_differences": [
+    "bedroom/ddpm_config: runtime-only Diffusers metadata changed",
+    "bedroom/ddim_config: runtime-only Diffusers metadata changed",
+    "celebahq/ddpm_config: runtime-only Diffusers metadata changed",
+    "celebahq/ddim_config: runtime-only Diffusers metadata changed"
+  ],
+  "destination_run": "full_58699f38eda07558269f",
+  "environment_or_code_differences": {
+    "runtime_code_sha256": {
+      "current": "becaadeb46100f1f7cc99932db1c47f567aadde30c5a2ec420cf661e168dbe2c",
+      "original": "703359fd2be84a5535f5873001210138f44423dd8a97ee774e36c24abe0b8492"
+    }
+  },
+  "policy": "read_only_source; recompute_only_missing_cases; preserve_provenance",
+  "source_directory": "/content/drive/MyDrive/Weak_diffusion_priors_project/results/jonathan_inpainting/runs/full_20a831c95e5ff7e4410d",
+  "source_payload_sha256": "20a831c95e5ff7e4410dcc758bf4ce99c2c3db133fbf0372dd6a8905790c81e5",
+  "source_run": "full_20a831c95e5ff7e4410d",
+  "strictly_equal_scientific_fields": [
+    "implementation",
+    "source_sha256",
+    "observation_root",
+    "settings",
+    "preprocessing",
+    "dataset_manifests",
+    "dataset_provenance",
+    "metric_protocol",
+    "solver_registry"
+  ]
+}

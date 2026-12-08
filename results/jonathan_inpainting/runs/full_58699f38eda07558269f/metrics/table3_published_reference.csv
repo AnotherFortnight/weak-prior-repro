@@ -1,0 +1,5 @@
+,,,CelebA-HQ,CelebA-HQ,CelebA-HQ,Bedroom,Bedroom,Bedroom
+Task,Method,Model,PSNR ↑,LPIPS ↓,SSIM ↑,PSNR ↑,LPIPS ↓,SSIM ↑
+Inpainting,DPS,In-domain,31.98,0.14,0.88,27.97,0.23,0.82
+Inpainting,Ours,CelebA-HQ,33.78,0.15,0.91,27.78,0.27,0.83
+Inpainting,Ours,Bedroom,32.76,0.17,0.9,28.88,0.2,0.87
