@@ -1,0 +1,8 @@
+{
+  "backbone": "alex",
+  "device": "cpu",
+  "dtype": "float32",
+  "library": "0.1.4",
+  "state_sha256": "cd2943aa26b6c7e7d100ab7e09a6c0975653ff57be42499de2ab48991fff82de",
+  "version": "0.1"
+}

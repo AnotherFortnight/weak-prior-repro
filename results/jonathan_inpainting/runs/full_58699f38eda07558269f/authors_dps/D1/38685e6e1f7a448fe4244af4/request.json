@@ -1,0 +1,11 @@
+{
+  "experiment": {
+    "experiment_id": "D1",
+    "method": "authors_dps",
+    "prior_model": "celebahq",
+    "target_dataset": "celebahq"
+  },
+  "image_id": "38685e6e1f7a448fe4244af4",
+  "observation_hash": "41bcd229b44f8a74e0efc96d439a86404e817bf34a00e00572a330b3dacb09c9",
+  "run_hash": "58699f38eda07558269fc44c0d7eb7857025dc797fe0b3df9e011136412055c6"
+}
