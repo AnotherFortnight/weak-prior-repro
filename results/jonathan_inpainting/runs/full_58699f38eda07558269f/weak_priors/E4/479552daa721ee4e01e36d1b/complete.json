@@ -1,0 +1,11 @@
+{
+  "artifacts": {
+    "metrics.json": "0c1b50b9de5e5487c61eb430dd6d6f053472c3ca71e4425b5ef849db45401084",
+    "reconstruction.npz": "b964027d8c5fc400de7525f837eaa84713c34d561954593b8cbfe9cf827c1188",
+    "reconstruction.png": "e37d5110da36bc7bebd0ea82ff1aa6395d9ca8ecc2afa04d732b540da883a03e",
+    "solver.json": "fdbdfb7a79b4fab7ffc69beae7ff4f72df7aed12e3c622276326c6ef6329c852",
+    "trajectory.csv": "60d24c3e566f33d1a7a4414f19816a44d9b085e2bd56077b543a955cc0179866"
+  },
+  "case_hash": "98997440b040dc9159801356e70700d74aece1d767d459e9f8c914f10043bc35",
+  "status": "complete"
+}
