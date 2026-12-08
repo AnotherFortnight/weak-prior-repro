@@ -1,0 +1,11 @@
+{
+  "experiment": {
+    "experiment_id": "E4",
+    "method": "weak_prior",
+    "prior_model": "bedroom",
+    "target_dataset": "bedroom"
+  },
+  "image_id": "d7c067a8da50ef605a727c87",
+  "observation_hash": "5a72fd1d973f69e56128bba0c86530a98d5f8c7831b86d90048ef0830251d6fb",
+  "run_hash": "58699f38eda07558269fc44c0d7eb7857025dc797fe0b3df9e011136412055c6"
+}

@@ -1,0 +1,24 @@
+{
+  "bedroom": {
+    "gradient_norm": 0.0003203825617674738,
+    "model_frozen": true,
+    "shape": [
+      1,
+      3,
+      256,
+      256
+    ],
+    "steps": 3
+  },
+  "celebahq": {
+    "gradient_norm": 0.00022876911680214107,
+    "model_frozen": true,
+    "shape": [
+      1,
+      3,
+      256,
+      256
+    ],
+    "steps": 3
+  }
+}

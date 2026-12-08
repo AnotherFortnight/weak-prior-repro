@@ -1,0 +1,61 @@
+--- original_DPS_functions.py
++++ adapted_DPS_functions.py
+@@ -32,32 +32,17 @@
+ def process_image(ref_img_path, model, forward_op, noise_model, mask_3ch, 
+                   config, device, recon_save_path, measurement_save_path,
+                   beta, alpha, alpha_cumprod, ddpm_steps, op_inpainting,
+-                  loss_lpips, loss_psnr, loss_ssim, seed):
++                  loss_lpips, loss_psnr, loss_ssim, seed, external_measurement):
+     """Process a single image."""
+     
+-    H, W = 256, 256
+-    
+-    # Load and preprocess image
+-    ref_img = Image.open(ref_img_path).convert("RGB")
+-    ref_tensor = pil_to_tensor(ref_img, device)
+-    
++    ref_tensor = torch.zeros_like(external_measurement, device=device)
+     set_seed(seed)
+-    # Create measurement
+-    if op_inpainting:
+-        masked_image = forward_op.forward(ref_tensor, mask=mask_3ch)
+-        measurement = noise_model(masked_image)
+-    else:
+-        measurement = noise_model(forward_op.forward(ref_tensor)).detach()
++    measurement = external_measurement.detach().clone().to(device)
+ 
+-    # save measurement numpy as npy 
+-    measurement_np = measurement.cpu().numpy()
+-    measurement_save_path.parent.mkdir(parents=True, exist_ok=True)
+-    np.save(measurement_save_path, measurement_np)
+-    
+     # Get algorithm parameters
+     algo_config = config.get('dps_algo', {})
+     scale = algo_config.get('scale', 0.5)
+-    num_inference_steps = 1000
++    num_inference_steps = len(ddpm_steps)
+     img = torch.randn_like(ref_tensor).to(device)
+     
+     ref_01 = ((ref_tensor + 1) / 2).clamp(0, 1)
+@@ -86,20 +71,4 @@
+         
+         pbar.set_postfix({'distance': norm.item()}, refresh=False)
+ 
+-    recon_01 = ((img + 1) / 2).clamp(0, 1)
+-    psnr_value = loss_psnr(recon_01, ref_01).cpu().item()
+-    ssim_value = loss_ssim(recon_01, ref_01).cpu().item()
+-    lpips_value = loss_lpips(recon_01, ref_01).cpu().item()
+-    
+-    # save reconstruction numpy as npy 
+-    recon_np = recon_01.cpu().numpy()
+-    recon_save_path.parent.mkdir(parents=True, exist_ok=True)
+-    np.save(recon_save_path, recon_np)
+-
+-    # Save metrics
+-    metrics = {
+-        'final_psnr': psnr_value,
+-        'final_ssim': ssim_value,
+-        'final_lpips': lpips_value,
+-    }
+-    return metrics
++    return img

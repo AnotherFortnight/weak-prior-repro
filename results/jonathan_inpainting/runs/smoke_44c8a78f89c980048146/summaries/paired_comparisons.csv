@@ -1,0 +1,7 @@
+target_dataset,metric,n_pairs,mean_difference,std_difference,ci_2.5_percent,ci_97.5_percent,difference_definition,better_direction
+celebahq,psnr,1,1.1283573253061192,,,,matched minus mismatched,positive
+celebahq,ssim,1,0.021776020526885986,,,,matched minus mismatched,positive
+celebahq,lpips,1,-0.14437565207481384,,,,matched minus mismatched,negative
+bedroom,psnr,1,0.02819328974598534,,,,matched minus mismatched,positive
+bedroom,ssim,1,0.020850658416748047,,,,matched minus mismatched,positive
+bedroom,lpips,1,-0.07552546262741089,,,,matched minus mismatched,negative

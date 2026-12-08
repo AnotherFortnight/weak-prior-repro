@@ -1,0 +1,156 @@
+{
+  "scientific_inputs": {
+    "metric_protocol": {
+      "lpips": "lpips==0.1.4, net=alex, version=0.1, learned linear weights, spatial=False, CPU float32",
+      "output_policy": "clamp model output to [-1,1] for ALL methods; no rescaling by extrema",
+      "psnr": "skimage peak_signal_noise_ratio data_range=1",
+      "range": "[0,1] for PSNR/SSIM; [-1,1] for LPIPS",
+      "region": "full 256x256 RGB image",
+      "ssim": "channel_axis=2, gaussian_weights=True, sigma=1.5, win_size=11, use_sample_covariance=False"
+    },
+    "preprocessing": {
+      "augmentations": false,
+      "color": "RGB",
+      "crop": "center 256x256",
+      "exif_transpose": true,
+      "interpolation": "PIL bicubic",
+      "normalization": "uint8 / 127.5 - 1",
+      "resize": "short edge to 256"
+    },
+    "dataset_manifests": {
+      "bedroom": "d45b48494bbdb7c1219cb230c6023090fb2985000dd143ca657d77a5e3493003",
+      "celebahq": "450281f2596551e4b141f78c5014fdc730db58dc62d0259aed0c32e52071e736"
+    },
+    "solver_registry": {
+      "authors_dps": {
+        "adapter": "external-observation-io-v1",
+        "commit": "0f787b44274f07b9f7657cff9305a7608f69472a",
+        "files": {
+          "README.md": "cfc58f7441e5aa9689ed0a532afe608e34d2c97bcac5ab3f29b57106da01d07f",
+          "config/inpainting.yaml": "cbc55ce0bfb3ec3ed2b4488a58315158554208d7b67f95a4973248ae677ed428",
+          "dps_recon.py": "e268ee936b6407496b579da9d1ba4a9f8fb5803221b1f1b5f29e2a691efb20da",
+          "environment.yml": "2e0910efe7db3ae48e4bbfa53cecd64326c259a24f642107140ed9ca17395271",
+          "setup.py": "17a31fbfbc55d51a21231416bbcdd5807c54e0a98310e47f13539588f72c3622",
+          "src/image_operator.py": "5c6a7197c134b87f91bf958aad0b6c9b9441f508c52374db5bfbd35fc214023b",
+          "src/model.py": "08bf9460f03411f23266591c5e8d1fa4191ff44b6e870ed7d62724600fcc8aa5",
+          "src/scheduler.py": "5ac3988abc339a83f9d2547cff5b05f55a2f377437e27c62fe265a7a116a1530"
+        },
+        "repo": "https://github.com/jjia131/weak-diffusion-priors-inverse-problem"
+      },
+      "dps_approximate": "experimental_independent_v1_opt_in_only",
+      "weak_prior": "preserved_independent_v1"
+    },
+    "scientific_settings": {
+      "mode": "full",
+      "num_test_images": 100,
+      "seed": 42,
+      "image_size": 256,
+      "ddim_steps": 3,
+      "max_optimization_steps": 1000,
+      "dps_steps": 1000,
+      "missing_fraction": 0.7,
+      "noise_std": 0.01,
+      "learning_rate": 0.02,
+      "holdout_fraction": 0.1,
+      "topk": 10,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "adam_epsilon": 1e-08,
+      "radius_mode": "initial_norm",
+      "ddim_spacing": "leading",
+      "dtype": "float32",
+      "dps_implementation": "authors"
+    },
+    "celebahq_checkpoint": {
+      "files": {
+        "config.json": "32b2f0534ffcea4231d844a85087e1fd67d8f4d067e41c2149c38b079d8afaf5",
+        "diffusion_pytorch_model.bin": "efff89712093ad060ce99d9b461bbe542b49d8dd4ce30f23fe5761dca292361d",
+        "scheduler_config.json": "af2d0e17f61f358ffe9e671f285334b9a01c3bc8740834e3709b1efd5a4cdae5"
+      },
+      "timesteps": [
+        666,
+        333,
+        0
+      ]
+    },
+    "bedroom_checkpoint": {
+      "files": {
+        "config.json": "32b2f0534ffcea4231d844a85087e1fd67d8f4d067e41c2149c38b079d8afaf5",
+        "diffusion_pytorch_model.bin": "d0c4c246baad16eb12629b6a4d458fecf210483b76796e6fa9cd1756b217966a",
+        "scheduler_config.json": "af2d0e17f61f358ffe9e671f285334b9a01c3bc8740834e3709b1efd5a4cdae5"
+      },
+      "timesteps": [
+        666,
+        333,
+        0
+      ]
+    },
+    "lpips_weights": "cd2943aa26b6c7e7d100ab7e09a6c0975653ff57be42499de2ab48991fff82de"
+  },
+  "sources": {
+    "full_20a831c95e5ff7e4410d": {
+      "environment": {
+        "Pillow": "11.3.0",
+        "PyYAML": "6.0.2",
+        "accelerate": "1.11.0",
+        "cuda": "13.0",
+        "cudnn": 92800,
+        "datasets": "4.4.1",
+        "device": "cuda",
+        "diffusers": "0.35.2",
+        "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "huggingface-hub": "0.36.0",
+        "lmdb": "1.7.5",
+        "lpips": "0.1.4",
+        "matplotlib": "3.10.7",
+        "numpy": "2.2.6",
+        "pandas": "2.2.3",
+        "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+        "pyarrow": "23.0.1",
+        "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+        "safetensors": "0.6.2",
+        "scikit-image": "0.25.2",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130",
+        "total_gpu_memory_mb": 97250.0625
+      },
+      "implementation": "jonathan-independent-weak-authors-dps-v2",
+      "runtime_code_sha256": "703359fd2be84a5535f5873001210138f44423dd8a97ee774e36c24abe0b8492",
+      "source_sha256": "e0ad46d6ef3abae8d698de18e4fafbd0b66dfd170e080bc166568acdc8cb17ad",
+      "directory": "/content/drive/MyDrive/Weak_diffusion_priors_project/results/jonathan_inpainting/runs/full_20a831c95e5ff7e4410d"
+    },
+    "full_58699f38eda07558269f": {
+      "environment": {
+        "Pillow": "11.3.0",
+        "PyYAML": "6.0.2",
+        "accelerate": "1.11.0",
+        "cuda": "13.0",
+        "cudnn": 92800,
+        "datasets": "4.4.1",
+        "device": "cuda",
+        "diffusers": "0.35.2",
+        "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "huggingface-hub": "0.36.0",
+        "lmdb": "1.7.5",
+        "lpips": "0.1.4",
+        "matplotlib": "3.10.7",
+        "numpy": "2.2.6",
+        "pandas": "2.2.3",
+        "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+        "pyarrow": "23.0.1",
+        "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+        "safetensors": "0.6.2",
+        "scikit-image": "0.25.2",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130",
+        "total_gpu_memory_mb": 97250.0625
+      },
+      "implementation": "jonathan-independent-weak-authors-dps-v2",
+      "runtime_code_sha256": "becaadeb46100f1f7cc99932db1c47f567aadde30c5a2ec420cf661e168dbe2c",
+      "source_sha256": "e0ad46d6ef3abae8d698de18e4fafbd0b66dfd170e080bc166568acdc8cb17ad",
+      "directory": "/content/drive/MyDrive/Weak_diffusion_priors_project/results/jonathan_inpainting/runs/full_58699f38eda07558269f"
+    }
+  }
+}

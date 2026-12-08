@@ -1,0 +1,146 @@
+[
+  {
+    "Assumption?": "MSE denominator is an implementation choice",
+    "Component": "Initial-noise objective",
+    "Implementation decision": "Mean over RGB scalar fitting entries; no penalty, no hard data replacement",
+    "Paper reference": "Section 2.1, Eq. (2)",
+    "Potential impact": "Loss scale interacts with Adam epsilon",
+    "Specification": "Minimize measurement squared error; frozen generator"
+  },
+  {
+    "Assumption?": "Interpretation",
+    "Component": "Dataset name",
+    "Implementation decision": "Use CelebA-HQ targets and google/ddpm-celebahq-256",
+    "Paper reference": "Section 4; Table 3; C.12",
+    "Potential impact": "Original CelebA substitution changes benchmark distribution",
+    "Specification": "Human face checkpoint is CelebA-HQ; table abbreviates CelebA"
+  },
+  {
+    "Assumption?": "New sample and supplied provenance",
+    "Component": "Test set and overlap",
+    "Implementation decision": "Seeded ordering; hash deduplication; persistent manifest; disjoint pilot pool",
+    "Paper reference": "Section 4",
+    "Potential impact": "Metrics differ; checkpoint-training overlap unverified",
+    "Specification": "100 randomly selected images; exact IDs and held-out guarantee not established"
+  },
+  {
+    "Assumption?": "Yes",
+    "Component": "Preprocessing",
+    "Implementation decision": "EXIF transpose, RGB, bicubic short edge 256, center crop, [-1,1]",
+    "Paper reference": "C.12 model IDs; C.8 256x256",
+    "Potential impact": "Alignment and crop can change image difficulty",
+    "Specification": "256-resolution RGB checkpoints; crop/interpolation details absent"
+  },
+  {
+    "Assumption?": "Exact-count mask and scale interpretation",
+    "Component": "Measurement",
+    "Implementation decision": "Exact rounded 30% spatial observation count, shared RGB mask; sigma in [-1,1]; no y clipping",
+    "Paper reference": "Section 2.1; Section 3.3 normalization; C.12/Table 18",
+    "Potential impact": "Bernoulli masks or sigma in [0,1] change corruption",
+    "Specification": "70% masked; Gaussian sigma=.01"
+  },
+  {
+    "Assumption?": "C.12 prioritized as requested",
+    "Component": "Compute budget",
+    "Implementation decision": "C.12: 1000 optimizer updates, 3 DDIM steps/evaluation, 1000 DPS reverse steps",
+    "Paper reference": "Section 4.1; C.11 versus C.12",
+    "Potential impact": "Compute and overfitting differ from 500-step runs",
+    "Specification": "3 DDIM steps; C.11 typically 500 optimizations; C.12 non-latent 1000/1000"
+  },
+  {
+    "Assumption?": "Spacing, eta, alpha convention and clipped-output handling are generic defaults",
+    "Component": "DDIM schedule",
+    "Implementation decision": "Deterministic eta=0; explicit leading spacing; checkpoint betas/prediction/clipping; export actual indices",
+    "Paper reference": "Section 4.1 and C.12",
+    "Potential impact": "For T=1000 offset=0, [666,333,0]; different schedules strongly affect G",
+    "Specification": "3-step DDIM; exact indices/spacing absent"
+  },
+  {
+    "Assumption?": "Allowed initial-radius option chosen",
+    "Component": "AdamSphere geometry",
+    "Implementation decision": "P_z(v)=v-z<z,v>/<z,z>; radius ||z0||; normalization after every step",
+    "Paper reference": "Appendix B",
+    "Potential impact": "sqrt(d) fixed radius or exponential map can change trajectory",
+    "Specification": "Tangent gradient, Adam moments, tangent direction, normalization retraction; fixed or initial radius"
+  },
+  {
+    "Assumption?": "Yes except learning rate",
+    "Component": "Adam numerical details",
+    "Implementation decision": "Bias correction; beta=(.9,.999), epsilon=1e-8 outside sqrt; no moment transport, no decay",
+    "Paper reference": "Appendix B; Table 19",
+    "Potential impact": "Preconditioning and small-gradient behavior",
+    "Specification": "Adam-style moments; learning rate .02 for inpainting"
+  },
+  {
+    "Assumption?": "Spatial grouping choice",
+    "Component": "Holdout partition",
+    "Implementation decision": "Split observed spatial pixels with all channels grouped; never differentiate holdout loss",
+    "Paper reference": "Appendix B; C.12/Table 19",
+    "Potential impact": "Channel-wise splitting changes independence and selection",
+    "Specification": "90/10 fitting/holdout"
+  },
+  {
+    "Assumption?": "K, tie and indexing convention",
+    "Component": "HoldoutTopK",
+    "Implementation decision": "K=10 provisional, configurable; latest among lowest K post-update losses; later wins ties; z0 excluded",
+    "Paper reference": "Section 2.1; Appendix B",
+    "Potential impact": "K near budget selects final iterate; smoke is only plumbing",
+    "Specification": "Latest among K best; B also mentions alternative output choices; numeric K absent"
+  },
+  {
+    "Assumption?": "Yes: plug-in likelihood, adaptive normalization, guidance, variance, timing, clipping",
+    "Component": "Optional experimental DPS approximation (A1/A2)",
+    "Implementation decision": "APPROXIMATE: DDPM fixed-small transitions plus gradient residual L2 via predicted x0; scale=1",
+    "Paper reference": "Section 2.1; Section 4.1; C.12",
+    "Potential impact": "Not exact DPS reproduction; guidance normalization cancels sigma; baseline metrics may differ substantially",
+    "Specification": "Matched DDPM 1000 steps; default configs referenced, no usable guidance equation/value"
+  },
+  {
+    "Assumption?": "No separate DPS holdout stated",
+    "Component": "DPS conditioning",
+    "Implementation decision": "Full observed set for DPS; weak prior uses fit for gradients and holdout for selection",
+    "Paper reference": "Section 4.1; Appendix B concerns INO only",
+    "Potential impact": "Different effective conditioning protocols are explicit",
+    "Specification": "DPS conditions on observations"
+  },
+  {
+    "Assumption?": "Yes",
+    "Component": "Evaluation",
+    "Implementation decision": "Full RGB; common clamp; PSNR range=1; Gaussian SSIM sigma1.5; LPIPS AlexNet v0.1",
+    "Paper reference": "Section 4; Table 3",
+    "Potential impact": "Metric implementation and clipping change comparison",
+    "Specification": "PSNR, SSIM, LPIPS; precise settings/backbone not established"
+  },
+  {
+    "Assumption?": "Colab execution choices",
+    "Component": "Numerics and memory",
+    "Implementation decision": "Sequential float32; TF32 off; deterministic algorithms; optional gradient recomputation",
+    "Paper reference": "C.12 hardware report",
+    "Potential impact": "Runtime/hardware differences; deterministic kernels may reject unsupported operations",
+    "Specification": "Paper used eight L40S GPUs; Colab GPU unspecified"
+  },
+  {
+    "Assumption?": "Engineering choice",
+    "Component": "Resumption",
+    "Implementation decision": "SHA256 configuration/source/software/weights/manifests; atomic per-case completion; restart incomplete case",
+    "Paper reference": "Independent reproducibility engineering",
+    "Potential impact": "No partial-image optimizer resume; finished images preserved",
+    "Specification": "Not paper-specified"
+  },
+  {
+    "Assumption?": "Integration input/model/metric choices explicit; source defaults verified",
+    "Component": "Authors DPS baseline (D1/D2)",
+    "Implementation decision": "Scale .5, original ddpm_step and gradient loop; external saved y/mask, local weights, shared evaluation; AST guards + saved patch",
+    "Paper reference": "C.12 + explicitly authorized released source",
+    "Potential impact": "Same mathematics for given inputs; historical checkpoints/measurements/metrics may differ",
+    "Specification": "Published DPS script, pinned Git revision"
+  },
+  {
+    "Assumption?": "Requested CelebA test is unavailable; no implicit split substitution",
+    "Component": "Automatic acquisition",
+    "Implementation decision": "Pinned Hub revisions; verify splits, stream selected CelebA records, validation LMDB; lossless PNG; manifests",
+    "Paper reference": "New user-selected Hub sources; original image IDs unknown",
+    "Potential impact": "Explicit validation choice needed; training overlap unverified",
+    "Specification": "CelebA-HQ requested test; LSUN Bedroom validation"
+  }
+]
